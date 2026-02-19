@@ -1,0 +1,17 @@
+{
+  "name": "yt-summarizer",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node extension/scripts/build.mjs",
+    "dev": "node extension/scripts/build.mjs --watch",
+    "lint": "eslint \"extension/src/**/*.js\" \"extension/scripts/**/*.mjs\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "eslint": "^9.21.0",
+    "typescript": "^5.8.2",
+    "@types/chrome": "^0.0.315"
+  }
+}
