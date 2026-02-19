@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "YT Summarizer",
+  "version": "0.1.0",
+  "description": "Extract YouTube video metadata for summarization workflows.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://www.googleapis.com/youtube/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/watch*"],
+      "js": ["src/content/youtube-extractor.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "YT Summarizer"
+  },
+  "options_page": "src/options/index.html"
+}
